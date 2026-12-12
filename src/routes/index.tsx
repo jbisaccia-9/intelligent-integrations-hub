@@ -81,6 +81,13 @@ const EXPERTISE = [
 
 const FEATURED_GATES = [
   {
+    name: "watch-gate",
+    repo: "https://github.com/jbisaccia-9/watch-gate",
+    summary:
+      "AI agent security monitoring with deterministic alerts and a read-only assistant. Recorded evaluations showed zero model-initiated writes across 110 conversations.",
+    stack: ["AI security", "Microsoft Sentinel", "Read-only assistant"],
+  },
+  {
     name: "verify-gate",
     repo: "https://github.com/jbisaccia-9/verify-gate",
     summary:
@@ -830,7 +837,7 @@ function ChapterFour() {
               ref={(el) => {
                 cardRefs.current[i] = el as unknown as HTMLElement | null;
               }}
-              className="group relative flex flex-col overflow-hidden rounded-lg border border-black/10 bg-surface transition-colors will-change-transform hover:border-primary/30 hover:bg-surface-elevated"
+              className={`group relative flex flex-col overflow-hidden rounded-lg border border-black/10 bg-surface transition-colors will-change-transform hover:border-primary/30 hover:bg-surface-elevated ${i === 0 ? "md:col-span-2" : ""}`}
             >
               <TerminalHeader path={p.name} />
               <div className="relative flex flex-1 flex-col gap-4 p-7">
@@ -940,9 +947,9 @@ function ChapterFour() {
                 Top projects, public and runnable.
               </h3>
               <p className="mt-6 max-w-2xl text-muted-foreground">
-                Twelve public Python and JavaScript gate repositories, with selected projects
-                featured here. Each demonstrates a measurable release threshold on synthetic
-                fixtures; employer work stays private.
+                Public evaluation and governance repositories, with selected projects featured here.
+                Each demonstrates a measurable release threshold on synthetic fixtures; employer
+                work stays private.
               </p>
             </div>
             <a

@@ -16,13 +16,13 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Explore five selected gates from Joseph Bisaccia’s 12 public Python and JavaScript repositories, alongside aggregate enterprise AI leadership outcomes.",
+          "Explore six selected gates from Joseph Bisaccia’s public evaluation and governance repositories, alongside aggregate enterprise AI leadership outcomes.",
       },
       { property: "og:title", content: "Projects — Joseph Bisaccia" },
       {
         property: "og:description",
         content:
-          "Five selected public AI gates and aggregate forward-deployed enterprise AI leadership outcomes.",
+          "Six selected public AI gates and aggregate forward-deployed enterprise AI leadership outcomes.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://getaiintegrations.com/projects" },
@@ -39,23 +39,28 @@ export const Route = createFileRoute("/projects")({
           url: "https://getaiintegrations.com/projects",
           name: "Projects — Joseph Bisaccia",
           description:
-            "Five selected public gates from 12 Python and JavaScript repositories, plus aggregate enterprise AI leadership outcomes.",
+            "Six selected public gates from Joseph Bisaccia’s evaluation and governance repositories, plus aggregate enterprise AI leadership outcomes.",
           isPartOf: { "@id": "https://getaiintegrations.com/#website" },
           about: { "@id": "https://getaiintegrations.com/#person" },
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: ["verify-gate", "mcp-gate", "target-gate", "rag-gate", "roi-gate"].map(
-              (name, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                item: {
-                  "@type": "SoftwareSourceCode",
-                  name,
-                  codeRepository: `https://github.com/jbisaccia-9/${name}`,
-                  author: { "@id": "https://getaiintegrations.com/#person" },
-                },
-              }),
-            ),
+            itemListElement: [
+              "watch-gate",
+              "verify-gate",
+              "mcp-gate",
+              "target-gate",
+              "rag-gate",
+              "roi-gate",
+            ].map((name, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "SoftwareSourceCode",
+                name,
+                codeRepository: `https://github.com/jbisaccia-9/${name}`,
+                author: { "@id": "https://getaiintegrations.com/#person" },
+              },
+            })),
           },
           breadcrumb: {
             "@type": "BreadcrumbList",
@@ -226,6 +231,17 @@ type Gate = {
 
 const GATES: Gate[] = [
   {
+    name: "watch-gate",
+    repo: "https://github.com/jbisaccia-9/watch-gate",
+    tagline:
+      "Security monitor for AI agents that alerts people and gives them a read-only assistant to investigate.",
+    gate: "Detection rules raise alerts. The assistant can only run predefined queries, and a person must acknowledge or close an incident.",
+    evidence:
+      "12/12 scripted attempts to bypass controls were refused. Across 110 recorded model conversations, there were zero writes.",
+    caveat: "Open-source reference design with a runnable offline demo using synthetic data.",
+    tags: ["AI security", "Microsoft Sentinel", "KQL", "Adversarial evaluation"],
+  },
+  {
     name: "verify-gate",
     repo: "https://github.com/jbisaccia-9/verify-gate",
     tagline: "Document-verification gate with explicit human approval before release.",
@@ -303,9 +319,9 @@ function ProjectsPage() {
             Gates, harnesses, and delivered systems.
           </h1>
           <p className="mt-8 max-w-2xl text-muted-foreground md:text-lg">
-            Twelve public Python and JavaScript gate repositories, with five selected projects
-            featured here, alongside aggregate outcomes from forward-deployed enterprise AI
-            leadership. Public tests use synthetic fixtures; private employer work stays private.
+            Public evaluation and governance repositories, with six selected projects featured here,
+            alongside aggregate outcomes from forward-deployed enterprise AI leadership. Public
+            tests use synthetic fixtures; private employer work stays private.
           </p>
         </div>
       </section>
@@ -321,7 +337,7 @@ function ProjectsPage() {
             Nothing ships until it passes a gate &mdash; and the gate itself must be earned.
           </h2>
           <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-            Five selected projects from 12 public Python and JavaScript gate repositories. These are
+            Six selected projects from public evaluation and governance repositories. These are
             tested, CI-checked harnesses using synthetic fixtures, not employer or client production
             deployments; each repository documents its limits.
           </p>
