@@ -12,6 +12,7 @@ const NAV = [
 export const GITHUB_URL = "https://github.com/jbisaccia-9";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/joseph-bisaccia-ai/";
 export const EMAIL = "jbisaccia@ai-intelligentintegrations.com";
+export const RESUME_URL = "/resume.pdf?v=2027-01";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -61,7 +62,7 @@ function SiteNav() {
             GitHub
           </a>
           <a
-            href="/resume.pdf?v=2026-10-09-production-reliability-v2"
+            href={RESUME_URL}
             className="transition-colors hover:text-foreground"
           >
             Resume
@@ -89,7 +90,7 @@ function SiteFooter() {
           </div>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
             Joseph Bisaccia &middot; AI Engineering Leader &middot; Enterprise AI Governance,
-            Security &amp; Infrastructure.
+            Security &amp; Evaluation.
           </p>
         </div>
         <div>
@@ -134,7 +135,7 @@ function SiteFooter() {
             <li>
               <a
                 className="text-foreground/80 transition-colors hover:text-primary"
-                href="/resume.pdf?v=2026-10-09-production-reliability-v2"
+                href={RESUME_URL}
               >
                 Resume
               </a>

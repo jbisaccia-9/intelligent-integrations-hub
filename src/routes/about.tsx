@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SiteLayout, GITHUB_URL, LINKEDIN_URL } from "@/components/SiteLayout";
+import { SiteLayout, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/components/SiteLayout";
 import { LandscapeScene } from "@/components/ambient/LandscapeScene";
 import { DataStreamDivider, GradientDescent, AttentionMatrix } from "@/components/ChapterMotifs";
 import portrait from "@/assets/joseph-bisaccia-portrait.png.asset.json";
@@ -12,13 +12,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Joseph Bisaccia is a Lead AI Engineer in regulated healthcare, leading secure enterprise AI delivery, adoption, governance, and measurable value.",
+          "Joseph Bisaccia leads AI engineering in regulated healthcare, with a focus on governance, security, and evaluation.",
       },
       { property: "og:title", content: "About — Joseph Bisaccia" },
       {
         property: "og:description",
         content:
-          "Lead AI Engineer connecting secure regulated AI delivery, enterprise adoption, and measurable value.",
+          "AI engineering leadership, governance, security, and evaluation in regulated healthcare.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "https://getaiintegrations.com/about" },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
           url: "https://getaiintegrations.com/about",
           name: "About — Joseph Bisaccia",
           description:
-            "Joseph Bisaccia is a Lead AI Engineer connecting secure regulated AI delivery, enterprise adoption, and measurable value.",
+            "Joseph Bisaccia leads AI engineering in regulated healthcare, from production delivery to adoption and evaluation.",
           isPartOf: { "@id": "https://getaiintegrations.com/#website" },
           mainEntity: { "@id": "https://getaiintegrations.com/#person" },
           breadcrumb: {
@@ -65,9 +65,15 @@ export const Route = createFileRoute("/about")({
 const ROLES = [
   {
     period: "Jul 2026 — Present",
-    title: "Lead AI Engineer",
+    title: "Lead AI Engineer · Director of AI effective Jan 2027",
     org: "Behavior Frontiers",
-    desc: "Leading secure enterprise AI delivery, governance, adoption, and value measurement for a national behavioral health network. Built and deployed 12 production AI workflows sustaining 99.97% run success across 18,454 production runs since August 2026. Private implementations remain confidential.",
+    desc: "Built the AI function and shipped 54 live workflows across 26 production projects. Led a 110-license Microsoft Copilot deployment with 93% active use over 28 days.",
+  },
+  {
+    period: "Oct 2026 — Dec 2026",
+    title: "Project Coordinator IV (Data Quality)",
+    org: "Meta, via Tundra · Contract",
+    desc: "Built automated training-data reconciliation and coordinated engineering owners to resolve data integrity issues across multiple workstreams.",
   },
   {
     period: "Sep 2025 — Jul 2026",
@@ -161,37 +167,31 @@ function AboutPage() {
                 Building AI systems enterprises can trust.
               </h1>
               <p className="mt-8 text-lg text-muted-foreground">
-                I&rsquo;m Joseph Bisaccia — a Lead AI Engineer working at the intersection of
-                applied AI, security engineering, and forward-deployed enterprise leadership.
+                I&rsquo;m Joseph Bisaccia. I build AI systems for regulated teams, with a focus
+                on evaluation, security, and getting systems into everyday use.
               </p>
               <p className="mt-4 text-base leading-relaxed text-foreground/85">
-                Today I lead AI engineering at Behavior Frontiers, connecting architecture,
-                governance, adoption, and measurable value for a national behavioral health network.
-                I built and deployed 12 production AI workflows in regulated clinical and
-                operational contexts, sustaining 99.97% run success across 18,454 production runs
-                since August 2026. An independent Azure accuracy pipeline verified 2,197 records
-                across eight checks with zero errors in its first measurement. The portfolio is
-                designed around sustainable billable-hour growth, denial prevention, and service
-                capacity; private implementations remain confidential. I also led a 72-seat
-                Microsoft Copilot deployment to 92% active use and 8,021 prompts in 30 days. Before
-                that I built customer-facing RAG assistants and automation programs in the solar
-                industry, and I continue contract model-training and evaluation work for frontier AI
-                platforms. A decade of instructional design and technology training sits underneath
-                all of it: the systems only matter if people adopt them.
+                I built the AI engineering function at Behavior Frontiers. Its 54 live workflows
+                across 26 production projects recorded 99.4% success across 56,645 runs in the latest
+                four-week measurement. My work also includes AI agent security monitoring, a
+                dashboard platform with an embedded AI agent, and a 110-license Copilot rollout
+                with 93% active use over 28 days. On contract at Meta via Tundra, I built
+                training-data reconciliation and coordinated data quality fixes with engineering.
+                Before that, I shipped customer-facing RAG and automation at Capital Energy.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 text-sm">
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                     Role
                   </dt>
-                  <dd className="mt-1 text-foreground/90">Lead AI Engineer</dd>
+                  <dd className="mt-1 text-foreground/90">Director of AI · Effective Jan 2027</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                     Focus
                   </dt>
                   <dd className="mt-1 text-foreground/90">
-                    Governance · Security · Infrastructure
+                    Governance · Security · Evaluation
                   </dd>
                 </div>
                 <div>
@@ -346,7 +346,7 @@ function AboutPage() {
           <ExternalLink href={GITHUB_URL} label="GitHub" value="jbisaccia-9" />
           <ExternalLink href={LINKEDIN_URL} label="LinkedIn" value="joseph-bisaccia-ai" />
           <ExternalLink
-            href="/resume.pdf?v=2026-10-09-production-reliability-v2"
+            href={RESUME_URL}
             label="Resume"
             value="Download PDF"
             internal
