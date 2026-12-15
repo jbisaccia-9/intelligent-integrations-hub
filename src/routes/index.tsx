@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { SiteLayout, GITHUB_URL } from "@/components/SiteLayout";
+import { SiteLayout, GITHUB_URL, RESUME_URL } from "@/components/SiteLayout";
 import { ConstellationScene } from "@/components/ConstellationScene";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import {
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Joseph Bisaccia is a Lead AI Engineer connecting secure regulated AI delivery with enterprise adoption, sustainable billable-hour growth, and measurable value.",
+          "Joseph Bisaccia leads AI engineering in regulated healthcare, with a focus on AI governance, security, evaluation, and production delivery.",
       },
       { property: "og:title", content: "Joseph Bisaccia — AI Engineering & Enterprise AI Leader" },
       {
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
           url: "https://getaiintegrations.com/",
           name: "Joseph Bisaccia — AI Engineering Leader",
           description:
-            "Joseph Bisaccia is a Lead AI Engineer connecting secure regulated AI delivery, enterprise adoption, and measurable value.",
+            "Joseph Bisaccia leads AI engineering in regulated healthcare, with a focus on AI governance, security, and evaluation.",
           isPartOf: { "@id": "https://getaiintegrations.com/#website" },
           about: { "@id": "https://getaiintegrations.com/#person" },
           primaryImageOfPage: portfolioPoster.url,
@@ -69,7 +69,7 @@ export const Route = createFileRoute("/")({
 const EXPERTISE = [
   "Enterprise AI Governance",
   "AI Security",
-  "Enterprise AI Infrastructure",
+  "Production AI Reliability",
   "HIPAA-Compliant AI Systems",
   "Agentic Workflow Development",
   "Retrieval-Augmented Generation (RAG)",
@@ -121,7 +121,7 @@ const LEADERSHIP = [
   {
     kicker: "Founding AI resource",
     title: "Standing up an enterprise AI function",
-    body: "Leading secure enterprise AI delivery across a national behavioral health network — 12 production workflows, independent accuracy validation, governance, adoption, and measured value.",
+    body: "Built the AI engineering function at a national behavioral health network and shipped 54 live workflows across 26 production projects.",
   },
   {
     kicker: "Governance & security",
@@ -131,7 +131,7 @@ const LEADERSHIP = [
   {
     kicker: "Training enablement",
     title: "Change management for distributed teams",
-    body: "Led a 72-seat Microsoft Copilot deployment to 66 active users and 8,021 prompts in 30 days through focused enablement and daily measurement.",
+    body: "Led a 110-license Microsoft Copilot deployment with 93% active use over 28 days and ran monthly AI training sessions for 70+ clinical and executive staff.",
   },
   {
     kicker: "Frontier model work",
@@ -142,10 +142,10 @@ const LEADERSHIP = [
 
 const STATS = [
   {
-    target: 99.97,
+    target: 99.4,
     suffix: "%",
-    precision: 2,
-    label: "Run success across 18,454 production workflow executions since August 2026",
+    precision: 1,
+    label: "Run success across 56,645 production executions in the latest four-week measurement",
   },
   {
     target: 2197,
@@ -154,10 +154,10 @@ const STATS = [
     label: "Records independently verified across eight accuracy checks with zero errors",
   },
   {
-    target: 12,
+    target: 54,
     suffix: "",
     precision: 0,
-    label: "Production AI workflows deployed across clinical, HR, and operational processes",
+    label: "Live AI workflows across 26 production projects",
   },
 ];
 
@@ -272,10 +272,10 @@ function Hero() {
           </Link>
         </div>
         <div className="mt-20 grid gap-8 border-t border-black/8 pt-8 text-sm text-muted-foreground sm:grid-cols-3">
-          <Meta label="Focus" value="Enterprise AI Governance, Security, Infrastructure" />
+          <Meta label="Focus" value="AI Governance, Security, Evaluation" />
           <Meta
             label="Currently"
-            value="Lead AI Engineer, Behavior Frontiers &mdash; building the AI function from the ground up"
+            value="Behavior Frontiers · Director of AI effective January 2027"
           />
           <Meta
             label="Open to"
@@ -896,10 +896,9 @@ function ChapterFour() {
                 Building the AI function in regulated healthcare
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground md:text-base md:leading-relaxed">
-                Founded the AI function across a national behavioral-health network and deployed 12
-                governed production workflows sustaining 99.97% run success across 18,454 runs, with
-                independent accuracy validation and reporting tied to quality, efficiency, and
-                billable-hour growth.
+                Founded the AI function at a national behavioral health network and deployed 54
+                live workflows across 26 projects. The portfolio returned more than 70 hours a week
+                and recorded 99.4% success across 56,645 runs in the latest four-week measurement.
               </p>
               <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 See details <ArrowRight className="h-3.5 w-3.5" />
@@ -1020,7 +1019,7 @@ function ChapterFive() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <a
-                href="/resume.pdf?v=2026-10-09-production-reliability-v2"
+                href={RESUME_URL}
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
                 Download resume →

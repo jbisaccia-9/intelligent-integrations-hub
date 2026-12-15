@@ -16,13 +16,13 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Explore six selected gates from Joseph Bisaccia’s public evaluation and governance repositories, alongside aggregate enterprise AI leadership outcomes.",
+          "Explore Joseph Bisaccia’s open-source projects in AI security, evaluation, and governance, alongside enterprise AI outcomes.",
       },
       { property: "og:title", content: "Projects — Joseph Bisaccia" },
       {
         property: "og:description",
         content:
-          "Six selected public AI gates and aggregate forward-deployed enterprise AI leadership outcomes.",
+          "Open-source AI security, evaluation, and governance projects alongside enterprise AI outcomes.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://getaiintegrations.com/projects" },
@@ -39,13 +39,14 @@ export const Route = createFileRoute("/projects")({
           url: "https://getaiintegrations.com/projects",
           name: "Projects — Joseph Bisaccia",
           description:
-            "Six selected public gates from Joseph Bisaccia’s evaluation and governance repositories, plus aggregate enterprise AI leadership outcomes.",
+            "Open-source AI security, evaluation, and governance projects alongside enterprise AI outcomes.",
           isPartOf: { "@id": "https://getaiintegrations.com/#website" },
           about: { "@id": "https://getaiintegrations.com/#person" },
           mainEntity: {
             "@type": "ItemList",
             itemListElement: [
               "watch-gate",
+              "lens-gate",
               "verify-gate",
               "mcp-gate",
               "target-gate",
@@ -109,7 +110,7 @@ const PROJECTS: Project[] = [
     problem:
       "A national behavioral health network needed secure enterprise AI delivery and organization-wide adoption in a regulated setting.",
     solution:
-      "Built and deployed 12 production AI workflows across regulated clinical, HR, and operational processes, with governance, independent validation, and value measurement built into delivery.",
+      "Built and deployed 54 live AI workflows across 26 production projects spanning revenue cycle, clinical operations, growth, workforce enablement, and compliance.",
     architecture:
       "Secure Azure-based delivery with status- and error-code-only telemetry, independent output validation against source systems the workflows do not control, and no client data leaving the protected environment.",
     technologies: ["Enterprise AI", "Agentic workflows", "Governance", "Adoption"],
@@ -118,7 +119,7 @@ const PROJECTS: Project[] = [
     governance:
       "Weekly run and accuracy scorecards support sustainable billable-hour growth, denial prevention, and service capacity without disclosing private workflows or client data.",
     impact:
-      "Sustained 99.97% run success across 18,454 production runs, with 11 of 12 workflows at or above a 95% success target. The first independent accuracy measurement verified 2,197 records across eight checks with zero errors; all five production failures were integration or authentication issues resolved within one to two days, with no logic defects.",
+      "Recorded 99.4% success across 56,645 production runs in the latest four-week measurement, returning more than 70 hours a week company-wide. The first independent accuracy check verified 2,197 records across eight checks with zero errors.",
   },
   {
     slug: "solar-rag-chatbot",
@@ -237,9 +238,18 @@ const GATES: Gate[] = [
       "Security monitor for AI agents that alerts people and gives them a read-only assistant to investigate.",
     gate: "Detection rules raise alerts. The assistant can only run predefined queries, and a person must acknowledge or close an incident.",
     evidence:
-      "12/12 scripted attempts to bypass controls were refused. Across 110 recorded model conversations, there were zero writes.",
+      "All 13 detections fired on planted events in a real Kusto engine. Backtesting and tenant validation found five bugs, all fixed. The evaluation recorded zero model writes across 110 conversations.",
     caveat: "Open-source reference design with a runnable offline demo using synthetic data.",
     tags: ["AI security", "Microsoft Sentinel", "KQL", "Adversarial evaluation"],
+  },
+  {
+    name: "lens-gate",
+    repo: "https://github.com/jbisaccia-9/lens-gate",
+    tagline: "Dashboard assistant that respects the user’s permissions and grounds answers in query results.",
+    gate: "Queries run with the requester’s access, and every reported number must come from a query result.",
+    evidence: "Synthetic tests blocked all six counterexamples.",
+    caveat: "Open-source Metabase reference implementation with a synthetic replay demo.",
+    tags: ["Metabase", "MCP", "Data permissions"],
   },
   {
     name: "verify-gate",
@@ -319,7 +329,7 @@ function ProjectsPage() {
             Gates, harnesses, and delivered systems.
           </h1>
           <p className="mt-8 max-w-2xl text-muted-foreground md:text-lg">
-            Public evaluation and governance repositories, with six selected projects featured here,
+            Public evaluation and governance repositories, with seven selected projects featured here,
             alongside aggregate outcomes from forward-deployed enterprise AI leadership. Public
             tests use synthetic fixtures; private employer work stays private.
           </p>
@@ -337,7 +347,7 @@ function ProjectsPage() {
             Nothing ships until it passes a gate &mdash; and the gate itself must be earned.
           </h2>
           <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-            Six selected projects from public evaluation and governance repositories. These are
+            Seven selected projects from public evaluation and governance repositories. These are
             tested, CI-checked harnesses using synthetic fixtures, not employer or client production
             deployments; each repository documents its limits.
           </p>
@@ -348,7 +358,7 @@ function ProjectsPage() {
                 href={g.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col bg-background p-6 transition-colors hover:bg-surface"
+                className={`group flex flex-col bg-background p-6 transition-colors hover:bg-surface ${i === 0 ? "md:col-span-2" : ""}`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
