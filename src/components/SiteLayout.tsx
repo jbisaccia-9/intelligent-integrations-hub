@@ -12,7 +12,7 @@ const NAV = [
 export const GITHUB_URL = "https://github.com/jbisaccia-9";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/joseph-bisaccia-ai/";
 export const EMAIL = "jbisaccia@ai-intelligentintegrations.com";
-export const RESUME_URL = "/resume.pdf?v=2027-01";
+export const RESUME_URL = "/resume.pdf?v=2027-01-v2";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
