@@ -896,9 +896,9 @@ function ChapterFour() {
                 Building the AI function in regulated healthcare
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground md:text-base md:leading-relaxed">
-                Founded the AI function at a national behavioral health network and deployed 54
-                live workflows across 26 projects. The portfolio returned more than 70 hours a week
-                and recorded 99.4% success across 56,645 runs in the latest four-week measurement.
+                Founded the AI function at a national behavioral health network and deployed 54 live
+                workflows across 26 projects. The portfolio returned more than 70 hours a week and
+                recorded 99.4% success across 56,645 runs in the latest four-week measurement.
               </p>
               <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 See details <ArrowRight className="h-3.5 w-3.5" />

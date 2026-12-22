@@ -55,9 +55,7 @@ export function PageAmbientScene({
     <div
       ref={hostRef}
       aria-hidden
-      className={
-        "pointer-events-none absolute inset-0 z-0 overflow-hidden " + className
-      }
+      className={"pointer-events-none absolute inset-0 z-0 overflow-hidden " + className}
     >
       <ConstellationScene
         className="absolute inset-0 h-full w-full"

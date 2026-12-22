@@ -16,6 +16,7 @@ standard: the site must build, and every repo it links to must exist, before a p
 | check                                                              | enforced where                                   |
 | ------------------------------------------------------------------ | ------------------------------------------------ |
 | `npm run build` succeeds                                           | CI on every push/PR                              |
+| `npm test` passes (pages, sitemap, error handling)                 | CI on every push/PR                              |
 | every `github.com/jbisaccia-9/<repo>` link on the site returns 200 | CI (`scripts/check_links.sh`)                    |
 | no secrets, vendor names, or machine paths in tracked content      | local pre-push hook (`scripts/prepush_guard.sh`) |
 
@@ -30,6 +31,7 @@ fail on every regenerated file without saying anything about the site.
 npm install
 npm run dev      # local dev server
 npm run build    # the gate
+npm test         # page, sitemap and error-handling tests
 bash scripts/check_links.sh
 ```
 

@@ -61,7 +61,10 @@ export function useAmbientCanvas(
       };
     }
 
-    let tmx = 0, tmy = 0, mx = 0, my = 0;
+    let tmx = 0,
+      tmy = 0,
+      mx = 0,
+      my = 0;
     const onMove = (e: PointerEvent) => {
       const r = host.getBoundingClientRect();
       tmx = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -71,7 +74,9 @@ export function useAmbientCanvas(
 
     let visible = true;
     const io = new IntersectionObserver(
-      (entries) => { for (const e of entries) visible = e.isIntersecting; },
+      (entries) => {
+        for (const e of entries) visible = e.isIntersecting;
+      },
       { threshold: 0.01 },
     );
     io.observe(host);

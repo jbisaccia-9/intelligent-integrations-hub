@@ -77,22 +77,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "google-site-verification", content: "bmSyihR2WpFpgK4ttF2inQTyUF2WGaibFB4KSNsdH7c" },
       { title: "Joseph Bisaccia — AI Engineering & Enterprise AI Leader" },
-      { name: "description", content: "AI engineering leader connecting enterprise architecture, governance, adoption, and measurable value." },
+      {
+        name: "description",
+        content:
+          "AI engineering leader connecting enterprise architecture, governance, adoption, and measurable value.",
+      },
       { name: "author", content: "Joseph Bisaccia" },
       { property: "og:site_name", content: "Joseph Bisaccia" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Joseph Bisaccia — AI Engineering & Enterprise AI Leader" },
       { name: "twitter:title", content: "Joseph Bisaccia — AI Engineering & Enterprise AI Leader" },
-      { property: "og:description", content: "Enterprise AI architecture, governance, adoption, and measurable value." },
-      { name: "twitter:description", content: "Enterprise AI architecture, governance, adoption, and measurable value." },
+      {
+        property: "og:description",
+        content: "Enterprise AI architecture, governance, adoption, and measurable value.",
+      },
+      {
+        name: "twitter:description",
+        content: "Enterprise AI architecture, governance, adoption, and measurable value.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
     ],
     scripts: [
       {

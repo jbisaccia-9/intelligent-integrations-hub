@@ -16,7 +16,6 @@ export const MOTIF_MONO_LABEL =
 export const MOTIF_MONO_TAG =
   "font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground";
 
-
 /** Chapter label styled as a code comment: `// 01 — SYSTEMS`. */
 export function ChapterLabel({
   n,
@@ -42,9 +41,7 @@ export function DataStreamDivider({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={
-        "relative mx-auto h-px w-full overflow-hidden bg-black/10 " + className
-      }
+      className={"relative mx-auto h-px w-full overflow-hidden bg-black/10 " + className}
     >
       <span className="ds-packet" style={{ animationDelay: "0s" }} />
       <span className="ds-packet" style={{ animationDelay: "2.6s" }} />
@@ -75,10 +72,20 @@ const CIRCUIT_PATHS = [
 ];
 
 const CIRCUIT_NODES: Array<[number, number]> = [
-  [340, 120], [380, 160], [720, 160], [760, 200],
-  [200, 340], [240, 300], [560, 300], [600, 340],
-  [280, 560], [320, 600], [680, 600], [720, 560],
-  [440, 700], [480, 660],
+  [340, 120],
+  [380, 160],
+  [720, 160],
+  [760, 200],
+  [200, 340],
+  [240, 300],
+  [560, 300],
+  [600, 340],
+  [280, 560],
+  [320, 600],
+  [680, 600],
+  [720, 560],
+  [440, 700],
+  [480, 660],
 ];
 
 export function CircuitBackdrop() {
@@ -114,11 +121,13 @@ export function CircuitBackdrop() {
               key={i}
               r="2.2"
               className="circuit-pulse"
-              style={{
-                offsetPath: `path('${d}')`,
-                animationDuration: `${16 + i * 4}s`,
-                animationDelay: `${i * 2.3}s`,
-              } as CSSProperties}
+              style={
+                {
+                  offsetPath: `path('${d}')`,
+                  animationDuration: `${16 + i * 4}s`,
+                  animationDelay: `${i * 2.3}s`,
+                } as CSSProperties
+              }
             />
           ))}
         </g>
@@ -146,11 +155,7 @@ export function AttentionMatrix() {
         }}
       >
         {Array.from({ length: cells }).map((_, i) => (
-          <span
-            key={i}
-            className="attn-cell"
-            style={{ animationDelay: `${(i * 179) % 9000}ms` }}
-          />
+          <span key={i} className="attn-cell" style={{ animationDelay: `${(i * 179) % 9000}ms` }} />
         ))}
       </div>
     </div>
@@ -191,10 +196,30 @@ export function GradientDescent() {
 /* ----- Chapter 04: sparse token-stream columns ----------------------- */
 
 const TOKENS = [
-  "def", "async", "await", "class", "import", "return", "yield",
-  "const", "let", "→", "λ", "0x1F", "grad", "loss", "attn",
-  "softmax", "0.42", "1e-4", "≈", "await ai.chat", "embed",
-  "policy", "guardrail", "eval",
+  "def",
+  "async",
+  "await",
+  "class",
+  "import",
+  "return",
+  "yield",
+  "const",
+  "let",
+  "→",
+  "λ",
+  "0x1F",
+  "grad",
+  "loss",
+  "attn",
+  "softmax",
+  "0.42",
+  "1e-4",
+  "≈",
+  "await ai.chat",
+  "embed",
+  "policy",
+  "guardrail",
+  "eval",
 ];
 
 export function TokenStream() {
@@ -221,9 +246,7 @@ export function TokenStream() {
           }}
         >
           {Array.from({ length: 14 }).map((_, ti) => (
-            <span key={ti}>
-              {TOKENS[(ci * 7 + ti * 3) % TOKENS.length]}
-            </span>
+            <span key={ti}>{TOKENS[(ci * 7 + ti * 3) % TOKENS.length]}</span>
           ))}
         </div>
       ))}
@@ -245,9 +268,7 @@ export function TerminalHeader({ path }: { path: string }) {
         <span className="text-foreground/60">~/projects/</span>
         <span className="text-foreground/90">{path}</span>
       </span>
-      <span className="ml-auto text-primary opacity-0 group-hover:opacity-100 cursor-blink">
-        ▍
-      </span>
+      <span className="ml-auto text-primary opacity-0 group-hover:opacity-100 cursor-blink">▍</span>
     </div>
   );
 }

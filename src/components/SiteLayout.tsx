@@ -61,10 +61,7 @@ function SiteNav() {
           >
             GitHub
           </a>
-          <a
-            href={RESUME_URL}
-            className="transition-colors hover:text-foreground"
-          >
+          <a href={RESUME_URL} className="transition-colors hover:text-foreground">
             Resume
           </a>
         </nav>

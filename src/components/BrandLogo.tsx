@@ -41,7 +41,6 @@ export function BrandMark({
   );
 }
 
-
 export function BrandLogo({
   className,
   markClassName,
