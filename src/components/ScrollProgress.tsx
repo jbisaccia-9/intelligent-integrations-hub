@@ -57,15 +57,8 @@ export function ScrollProgress() {
                       : "w-3 bg-black/25 group-hover:w-5 group-hover:bg-black/50")
                   }
                 />
-                <span className={on ? "text-primary/80" : "text-primary/50"}>
-                  {"//"}
-                </span>
-                <span
-                  className={
-                    "tabular-nums transition-colors " +
-                    (on ? "text-foreground" : "")
-                  }
-                >
+                <span className={on ? "text-primary/80" : "text-primary/50"}>{"//"}</span>
+                <span className={"tabular-nums transition-colors " + (on ? "text-foreground" : "")}>
                   0{i + 1}
                 </span>
                 <span

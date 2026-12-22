@@ -14,6 +14,8 @@ jobs:
       # The gate: the site must build. Lint/format is reported, not enforced
       # (Lovable regenerates formatting on every sync - see README).
       - run: npm run build
+      # Tests: every page renders, page details and sitemap agree, errors stay private.
+      - run: npm test
       - run: npm run lint || echo "lint has formatting findings (reported, not gated)"
       # Link gate: every -gate repo the site links to must actually exist.
       - run: bash scripts/check_links.sh

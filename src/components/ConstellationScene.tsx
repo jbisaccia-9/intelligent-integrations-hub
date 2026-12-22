@@ -67,20 +67,16 @@ export function ConstellationScene({
       host.appendChild(renderer.domElement);
 
       // ---- palette (blueprint / engraving on ivory) ----
-      const INK = new THREE.Color(0x1a2440);           // deep ink for nodes
-      const INK_SOFT = new THREE.Color(0x6a7796);      // muted gray-blue for edges
-      const BLUE = new THREE.Color(0x2f4fbf);          // logo blue for pulses / activation
+      const INK = new THREE.Color(0x1a2440); // deep ink for nodes
+      const INK_SOFT = new THREE.Color(0x6a7796); // muted gray-blue for edges
+      const BLUE = new THREE.Color(0x2f4fbf); // logo blue for pulses / activation
 
       // ---- layer geometry ----
       // Layer sizes across the network. Scaled by density.
       const effectiveDensity = density * (subtle ? 0.75 : 1);
-      const layerSizes = (
-        isMobile
-          ? [4, 6, 6, 4]
-          : subtle
-            ? [4, 6, 6, 4]
-            : [5, 8, 8, 5]
-      ).map((n) => Math.max(3, Math.round(n * effectiveDensity)));
+      const layerSizes = (isMobile ? [4, 6, 6, 4] : subtle ? [4, 6, 6, 4] : [5, 8, 8, 5]).map((n) =>
+        Math.max(3, Math.round(n * effectiveDensity)),
+      );
       const layerCount = layerSizes.length;
 
       const spanX = isMobile ? 26 : 34;
@@ -95,9 +91,9 @@ export function ConstellationScene({
           const t = count === 1 ? 0.5 : i / (count - 1);
           const y = -spanY / 2 + t * spanY;
           // gentle organic jitter so layer planes feel hand-drawn
-          const jitterX = (Math.sin(li * 3.1 + i * 1.7) * 0.6);
-          const jitterY = (Math.cos(li * 2.3 + i * 2.1) * 0.4);
-          const jitterZ = (Math.sin(li * 1.9 + i * 0.9) * 1.4);
+          const jitterX = Math.sin(li * 3.1 + i * 1.7) * 0.6;
+          const jitterY = Math.cos(li * 2.3 + i * 2.1) * 0.4;
+          const jitterZ = Math.sin(li * 1.9 + i * 0.9) * 1.4;
           arr.push({
             x: layerX(li) + jitterX,
             y: y + jitterY,
@@ -210,7 +206,10 @@ export function ConstellationScene({
       const maxPulses = Math.min(edges.length, isMobile ? 24 : subtle ? 36 : 70);
       type Pulse = { e: number; t: number; speed: number; alive: boolean };
       const pulses: Pulse[] = Array.from({ length: maxPulses }, () => ({
-        e: 0, t: 0, speed: 0, alive: false,
+        e: 0,
+        t: 0,
+        speed: 0,
+        alive: false,
       }));
       // Meditative pacing — halved from earlier revisions. Interior (subtle)
       // pages match the homepage cadence so all four pages feel unified.
@@ -259,7 +258,10 @@ export function ConstellationScene({
       scene.add(pulsePoints);
 
       // ---- interaction ----
-      let tmx = 0, tmy = 0, mx = 0, my = 0;
+      let tmx = 0,
+        tmy = 0,
+        mx = 0,
+        my = 0;
       const onMove = (e: PointerEvent) => {
         const rect = host.getBoundingClientRect();
         tmx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;

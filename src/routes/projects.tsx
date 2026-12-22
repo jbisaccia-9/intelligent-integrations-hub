@@ -245,7 +245,8 @@ const GATES: Gate[] = [
   {
     name: "lens-gate",
     repo: "https://github.com/jbisaccia-9/lens-gate",
-    tagline: "Dashboard assistant that respects the user’s permissions and grounds answers in query results.",
+    tagline:
+      "Dashboard assistant that respects the user’s permissions and grounds answers in query results.",
     gate: "Queries run with the requester’s access, and every reported number must come from a query result.",
     evidence: "Synthetic tests blocked all six counterexamples.",
     caveat: "Open-source Metabase reference implementation with a synthetic replay demo.",
@@ -329,9 +330,9 @@ function ProjectsPage() {
             Gates, harnesses, and delivered systems.
           </h1>
           <p className="mt-8 max-w-2xl text-muted-foreground md:text-lg">
-            Public evaluation and governance repositories, with seven selected projects featured here,
-            alongside aggregate outcomes from forward-deployed enterprise AI leadership. Public
-            tests use synthetic fixtures; private employer work stays private.
+            Public evaluation and governance repositories, with seven selected projects featured
+            here, alongside aggregate outcomes from forward-deployed enterprise AI leadership.
+            Public tests use synthetic fixtures; private employer work stays private.
           </p>
         </div>
       </section>

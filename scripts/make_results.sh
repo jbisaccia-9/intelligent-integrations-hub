@@ -13,6 +13,7 @@ run() {  # run <title> <lines> <cmd...>  - captures exit code + last N lines of 
 }
 { echo "# Results"; echo; echo "Generated $(date +%F) by \`scripts/make_results.sh\` — every block below is captured command output, not prose."; echo; } >"$out"
 run "Build (the gate)" 12 npm run build
+run "Tests" 8 npm test
 # Only the summary: the full list is formatting noise from the site generator.
 run "Lint (reported, not gated)" 3 npm run lint
 run "Link gate" 12 bash scripts/check_links.sh

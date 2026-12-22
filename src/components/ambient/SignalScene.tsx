@@ -16,16 +16,19 @@ export function SignalScene({ anchorId }: { anchorId: string }) {
   type Ring = { x: number; y: number; t: number; alive: boolean };
 
   const stateRef = useRef({
-    packets: Array.from({ length: 14 }, () => ({ t: 0, speed: 0, ack: false, alive: false, curve: 0 } as Packet)),
-    rings: Array.from({ length: 10 }, () => ({ x: 0, y: 0, t: 0, alive: false } as Ring)),
+    packets: Array.from(
+      { length: 14 },
+      () => ({ t: 0, speed: 0, ack: false, alive: false, curve: 0 }) as Packet,
+    ),
+    rings: Array.from({ length: 10 }, () => ({ x: 0, y: 0, t: 0, alive: false }) as Ring),
   });
 
   useAmbientCanvas(hostRef, (ctx, now, dt, mx, my, w, h) => {
     const s = stateRef.current;
     const ax = w * 0.18 + mx * 6;
-    const ay = h * 0.50 + my * 4;
+    const ay = h * 0.5 + my * 4;
     const bx = w * 0.82 + mx * 6;
-    const by = h * 0.50 + my * 4;
+    const by = h * 0.5 + my * 4;
 
     // curved-path helpers
     const pathPoint = (t: number, curveAmp: number, ack: boolean) => {
@@ -78,7 +81,13 @@ export function SignalScene({ anchorId }: { anchorId: string }) {
         // arrival: spawn ring at destination
         const dest = p.ack ? { x: ax, y: ay } : { x: bx, y: by };
         for (const r of s.rings) {
-          if (!r.alive) { r.x = dest.x; r.y = dest.y; r.t = 0; r.alive = true; break; }
+          if (!r.alive) {
+            r.x = dest.x;
+            r.y = dest.y;
+            r.t = 0;
+            r.alive = true;
+            break;
+          }
         }
         if (!p.ack && Math.random() < 0.4) {
           // send an ack back on same channel
@@ -91,9 +100,7 @@ export function SignalScene({ anchorId }: { anchorId: string }) {
         }
       }
       const pt = pathPoint(p.t, p.curve, p.ack);
-      ctx.fillStyle = p.ack
-        ? `rgba(${INK}, 0.65)`
-        : `rgba(${BLUE}, 0.9)`;
+      ctx.fillStyle = p.ack ? `rgba(${INK}, 0.65)` : `rgba(${BLUE}, 0.9)`;
       ctx.beginPath();
       ctx.arc(pt.px, pt.py, p.ack ? 2 : 2.6, 0, Math.PI * 2);
       ctx.fill();
@@ -110,7 +117,10 @@ export function SignalScene({ anchorId }: { anchorId: string }) {
       if (!r.alive) continue;
       r.t += dt;
       const life = 1.1;
-      if (r.t >= life) { r.alive = false; continue; }
+      if (r.t >= life) {
+        r.alive = false;
+        continue;
+      }
       const k = r.t / life;
       const radius = 6 + k * 34;
       const alpha = (1 - k) * 0.55;

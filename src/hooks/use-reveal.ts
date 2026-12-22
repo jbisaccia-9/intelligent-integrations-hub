@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Attach ref to any element; returns className helper to fade/slide up on scroll into view. */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(options?: IntersectionObserverInit) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(
+  options?: IntersectionObserverInit,
+) {
   const ref = useRef<T | null>(null);
   const [shown, setShown] = useState(false);
 

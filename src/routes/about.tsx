@@ -167,17 +167,17 @@ function AboutPage() {
                 Building AI systems enterprises can trust.
               </h1>
               <p className="mt-8 text-lg text-muted-foreground">
-                I&rsquo;m Joseph Bisaccia. I build AI systems for regulated teams, with a focus
-                on evaluation, security, and getting systems into everyday use.
+                I&rsquo;m Joseph Bisaccia. I build AI systems for regulated teams, with a focus on
+                evaluation, security, and getting systems into everyday use.
               </p>
               <p className="mt-4 text-base leading-relaxed text-foreground/85">
                 I built the AI engineering function at Behavior Frontiers. Its 54 live workflows
-                across 26 production projects recorded 99.4% success across 56,645 runs in the latest
-                four-week measurement. My work also includes AI agent security monitoring, a
-                dashboard platform with an embedded AI agent, and a 110-license Copilot rollout
-                with 93% active use over 28 days. On contract at Meta via Tundra, I built
-                training-data reconciliation and coordinated data quality fixes with engineering.
-                Before that, I shipped customer-facing RAG and automation at Capital Energy.
+                across 26 production projects recorded 99.4% success across 56,645 runs in the
+                latest four-week measurement. My work also includes AI agent security monitoring, a
+                dashboard platform with an embedded AI agent, and a 110-license Copilot rollout with
+                93% active use over 28 days. On contract at Meta via Tundra, I built training-data
+                reconciliation and coordinated data quality fixes with engineering. Before that, I
+                shipped customer-facing RAG and automation at Capital Energy.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 text-sm">
                 <div>
@@ -190,9 +190,7 @@ function AboutPage() {
                   <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                     Focus
                   </dt>
-                  <dd className="mt-1 text-foreground/90">
-                    Governance · Security · Evaluation
-                  </dd>
+                  <dd className="mt-1 text-foreground/90">Governance · Security · Evaluation</dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
@@ -345,12 +343,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-20 md:grid-cols-3 md:py-24">
           <ExternalLink href={GITHUB_URL} label="GitHub" value="jbisaccia-9" />
           <ExternalLink href={LINKEDIN_URL} label="LinkedIn" value="joseph-bisaccia-ai" />
-          <ExternalLink
-            href={RESUME_URL}
-            label="Resume"
-            value="Download PDF"
-            internal
-          />
+          <ExternalLink href={RESUME_URL} label="Resume" value="Download PDF" internal />
         </div>
         <div className="mx-auto max-w-6xl px-6 pb-24">
           <Link
